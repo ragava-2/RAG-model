@@ -1,0 +1,87 @@
+/* Laptop & Tablet */
+@media (max-width: 1200px) {
+    .grid-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .chat-workspace {
+        grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    .chat-context-pane {
+        grid-column: 1 / -1;
+        max-height: 210px;
+    }
+}
+
+@media (max-width: 960px) {
+    .grid-4,
+    .grid-2,
+    .settings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .chat-conversations-pane {
+        max-height: 220px;
+    }
+
+    .chat-main-pane {
+        min-height: 460px;
+    }
+}
+
+/* Mobile & Narrow Tablet */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: var(--sidebar-width) !important;
+    }
+
+    .app-layout.mobile-nav-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-collapse-btn {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: grid;
+    }
+
+    .main-shell,
+    .app-layout.sidebar-collapsed .main-shell {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 0 1rem;
+        height: auto;
+        min-height: var(--topbar-height);
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+    }
+
+    .page-container {
+        padding: 1rem;
+    }
+
+    .grid-stats,
+    .grid-4,
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-input {
+        width: 100%;
+    }
+}

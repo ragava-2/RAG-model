@@ -1,0 +1,16 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+uploads/
+data/
+chroma_db/
+backups/
+.git/
+.gitignore
+docs/
+tests/
+*.log

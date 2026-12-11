@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuMind AI — Multi-Document RAG Workspace</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/components.css" />
+    <link rel="stylesheet" href="/static/css/responsive.css" />
+</head>
+<body>
+    <div id="app-layout" class="app-layout">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+        <!-- Left Navigation Sidebar -->
+        <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+            <div class="sidebar-header">
+                <a href="#dashboard" class="brand-link">
+                    <div class="brand-mark" aria-hidden="true">DM</div>
+                    <div class="brand-text">
+                        <span class="brand-name">DocuMind AI</span>
+                        <span class="brand-tag">RAG Knowledge Platform</span>
+                    </div>
+                </a>
+                <button
+                    id="sidebar-collapse-btn"
+                    type="button"
+                    class="sidebar-collapse-btn"
+                    title="Collapse sidebar"
+                    aria-label="Toggle sidebar collapse"
+                >
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-cta">
+                <button id="sidebar-new-chat-btn" type="button" class="btn btn-primary btn-new-chat">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    <span class="new-chat-label">New Chat</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-item active" data-route="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="9" rx="1" />
+                        <rect x="14" y="3" width="7" height="5" rx="1" />
+                        <rect x="14" y="12" width="7" height="9" rx="1" />
+                        <rect x="3" y="16" width="7" height="5" rx="1" />
+                    </svg>
+                    <span class="nav-label">Dashboard</span>
+                </button>
+
+                <button type="button" class="nav-item" data-route="chat">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    <span class="nav-label">AI Chat</span>
+                </button>
+
+                <button type="button" class="nav-item" data-route="documents">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    <span class="nav-label">Documents</span>
+                </button>
+
+                <button type="button" class="nav-item" data-route="search">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <span class="nav-label">Semantic Search</span>
+                </button>
+
+                <button type="button" class="nav-item" data-route="indexing">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <ellipse cx="12" cy="5" rx="9" ry="3" />
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                    </svg>
+                    <span class="nav-label">Indexing</span>
+                </button>
+
+                <button type="button" class="nav-item" data-route="history">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span class="nav-label">Conversation History</span>
+                </button>
+
+                <button type="button" class="nav-item" data-route="settings">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    <span class="nav-label">Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="sidebar-footer-text">Local Mode · v0.1.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Shell -->
+        <div class="main-shell">
+            <!-- Top Navigation Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        id="mobile-menu-btn"
+                        type="button"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation menu"
+                    >
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg>
+                    </button>
+                    <div class="page-heading-wrap">
+                        <div id="page-breadcrumb" class="page-breadcrumb">DocuMind AI / Dashboard</div>
+                        <h1 id="page-title" class="page-title">Dashboard Overview</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <span id="topbar-doc-count" class="status-pill">
+                        <span class="dot"></span>
+                        <span>0 Docs</span>
+                    </span>
+                    <span id="topbar-vector-status" class="status-pill">
+                        <span class="dot"></span>
+                        <span>Vector DB: Checking</span>
+                    </span>
+                    <span id="topbar-groq-status" class="status-pill">
+                        <span class="dot"></span>
+                        <span>Groq: Checking</span>
+                    </span>
+
+                    <div class="app-menu-wrap">
+                        <button
+                            id="app-menu-btn"
+                            type="button"
+                            class="btn btn-secondary btn-sm"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                        >
+                            Workspace
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                        <div id="app-menu-dropdown" class="app-menu-dropdown hidden" role="menu">
+                            <a href="/docs" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
+                                Swagger API Docs
+                            </a>
+                            <a href="/redoc" target="_blank" rel="noopener noreferrer" class="menu-item" role="menuitem">
+                                ReDoc Reference
+                            </a>
+                            <button id="menu-refresh-btn" type="button" class="menu-item" role="menuitem">
+                                Refresh All Data
+                            </button>
+                            <button id="menu-settings-btn" type="button" class="menu-item" role="menuitem">
+                                Application Settings
+                            </button>
+                            <div id="menu-auth-divider" class="menu-divider hidden"></div>
+                            <div id="menu-user-info" class="menu-user-info hidden">
+                                Signed in as <strong id="menu-username-label"></strong>
+                            </div>
+                            <button id="menu-logout-btn" type="button" class="menu-item menu-item-danger hidden" role="menuitem">
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic SPA View Container -->
+            <main id="page-container" class="page-container" tabindex="-1"></main>
+        </div>
+    </div>
+
+    <!-- Authentication Overlay (when AUTH_ENABLED=true and unauthenticated) -->
+    <div id="auth-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-dialog auth-modal">
+            <div class="auth-header">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <div>
+                    <h2 id="auth-modal-title" class="card-title">Welcome to DocuMind AI</h2>
+                    <p class="card-subtitle">Sign in or register to access your isolated workspace.</p>
+                </div>
+            </div>
+            <div class="auth-tabs" role="tablist">
+                <button id="auth-tab-login" type="button" class="btn btn-sm btn-primary" role="tab" aria-selected="true">Sign In</button>
+                <button id="auth-tab-register" type="button" class="btn btn-sm btn-secondary" role="tab" aria-selected="false">Create Account</button>
+            </div>
+            <form id="auth-form" class="auth-form" autocomplete="on">
+                <div class="form-group">
+                    <label for="auth-username" class="form-label">Username</label>
+                    <input id="auth-username" type="text" class="form-input" required minlength="3" maxlength="40" autocomplete="username" placeholder="e.g., alice" />
+                </div>
+                <div class="form-group">
+                    <label for="auth-password" class="form-label">Password</label>
+                    <input id="auth-password" type="password" class="form-input" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="Minimum 8 characters" />
+                </div>
+                <div id="auth-error-msg" class="auth-error hidden" role="alert"></div>
+                <div class="modal-actions">
+                    <button id="auth-submit-btn" type="submit" class="btn btn-primary btn-full">Sign In</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="modal-dialog">
+            <h2 id="confirm-title" class="card-title">Confirm Action</h2>
+            <p id="confirm-message" class="card-subtitle"></p>
+            <div id="confirm-input-wrap" class="hidden">
+                <input id="confirm-text-input" type="text" class="form-input" />
+            </div>
+            <div class="modal-actions">
+                <button id="confirm-cancel-btn" type="button" class="btn btn-secondary">Cancel</button>
+                <button id="confirm-ok-btn" type="button" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
